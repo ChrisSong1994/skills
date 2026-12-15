@@ -42,6 +42,8 @@
     └── tech-doc-page-style/   # 技术文档长页视觉规范
         ├── SKILL.md
         ├── references/
+        ├── scripts/
+        │   └── check-doc.mjs  # 交付前校验生成的 HTML
         └── templates/
 ```
 
@@ -54,7 +56,7 @@
 | [`how-write-skill`](skills/how-write-skill/) | 编写、修改和校验 Skill：从 `template/` 初始化目录、撰写合规 `SKILL.md`、按渐进式披露拆分 `references`/`scripts`/`assets`，并用校验脚本与发布流程完成测试与上架 | 新建/改写 skill、写或改 SKILL.md、设计 description、沉淀重复流程为技能、检查 skill 是否合规 | `references/`（frontmatter、结构、测试与 WizBuild 技能市场发布）、`scripts/validate_skill.py` |
 | [`qoderwork-ppt`](skills/qoderwork-ppt/) | 生成 QoderWork 风格演示文稿：按主题自动从 14 个模板匹配版式、填充内容、渲染 HTML 并无损导出可编辑 `.pptx`，支持 Lucide 图标、AI 配图与断点续跑 | 要做 PPT / 演示文稿、汇报材料、产品/技术方案演示，且需要可编辑的 .pptx 文件 | `rules/`（内容与模板匹配、示例 JSON）、`templates/`（14 个 HTML 模板 + manifest）、`scripts/`（校验 / 填充 / 转 PPTX）、`README.md`、`本地运行指南.md` |
 | [`ppt-style-page-skill`](skills/ppt-style-page-skill/) | 生成可直接播放的 PPT 风格单文件网页：16:9 定尺画布、键盘翻页、自动播放、逐元素入场动画、总览缩略图、讲者备注、手写内联 SVG 图表、四套内置主题与自定义主题 | 网页版 PPT / HTML 幻灯片 / 能翻页的演示页面、自动播放的汇报页、要带快捷键与动画的演示 | `references/`（layouts、svg-recipes、theming、shortcuts-and-api）、`scripts/`（new-deck、check-deck）、`assets/deck.html` |
-| [`tech-doc-page-style`](skills/tech-doc-page-style/) | 技术/产品文档长页的视觉与图表规范：左侧固定章节栏 + 珊瑚橙单一强调色 + 面板卡片表格 + 手写内联 SVG 架构图 + 浅/深双主题，含完整 CSS token、五种图型配方与自检清单 | 产品规划/技术方案/架构说明/能力白皮书类长页面，或要求「按 WizBuild 文档风格」「参考这个技术文档页面」产出 HTML 文档，或要深色模式/主题切换 | `references/`（tokens.css、svg-recipes.md）、`templates/doc-title.html` |
+| [`tech-doc-page-style`](skills/tech-doc-page-style/) | 技术/产品文档长页的视觉与图表规范：左侧固定章节栏 + 珊瑚橙单一强调色 + 面板卡片表格 + 手写内联 SVG 架构图 + 浅/深双主题，含完整 CSS token、五种图型配方与自检清单 | 产品规划/技术方案/架构说明/能力白皮书类长页面，或要求「按 WizBuild 文档风格」「参考这个技术文档页面」产出 HTML 文档，或要深色模式/主题切换 | `references/`（tokens.css、svg-recipes.md）、`templates/doc-title.html`、`scripts/check-doc.mjs` |
 
 此外：
 
@@ -92,6 +94,14 @@
   ```bash
   python3 skills/how-write-skill/scripts/validate_skill.py skills/<name>
   ```
+
+- **校验按规范生成的文档页**（`tech-doc-page-style` 产物，交付前必跑）：
+
+  ```bash
+  node skills/tech-doc-page-style/scripts/check-doc.mjs ./out/doc.html
+  ```
+
+  `✗` 必须修，`!` 逐条核对；退出码 0 通过 / 1 有错误 / 2 用法或读取失败。
 
 - **打包分发**（生成 `skills/<name>.zip`，可直接导入 WizBuild 技能市场等平台）：
 

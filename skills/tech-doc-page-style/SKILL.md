@@ -25,6 +25,7 @@ metadata:
 - `references/tokens.css`：完整样式表，整段内联进 `<style>`，只改文案不改 token；已含「深色主题层」，深色变量与 SVG 重映射全部包在 `@media screen` 内。
 - `references/svg-recipes.md`：五种图型的标记、坐标栅格、文字样式与出图核对表，画图前只读对应章节。
 - `templates/doc-title.html`：骨架示例；替换 brand/btitle/nav/legend/hero 与正文，保留 head 预置脚本、主题开关、滚动高亮与按键脚本。
+- `scripts/check-doc.mjs`：交付前校验生成的 HTML（标签闭合、章节映射、外链、tokens/深色层、SVG 结构、表格包裹、占位文案），只读不写。
 
 ## 设计基石
 
@@ -60,7 +61,8 @@ sidebar 固定左侧、宽 252、面板底、右 1px --line、padding 28 18，�
 4. 画图：按 svg-recipes 选型只改坐标文案；每图 role=img + title + desc + aria-labelledby；颜色按 svg-recipes 第 8 节白名单逐字写（含前导 0、逗号后不留空格），以便被深色重映射命中。
 5. 标状态：规划全虚线、新增全橙、两侧图例一致；图例色块用 .lg-a/.lg-b/.lg-c 类。
 6. 主题自检：浅/深各过一遍（无白块、无糊字、图表同步换色、无闪白）。
-7. 写入 artifacts/，由用户在预览面板发布。
+7. 机器校验：`node <skill>/scripts/check-doc.mjs <文档.html>`，`✗` 必须修（HTML 不闭合、外链、章节映射错位、深色层缺失、SVG 结构问题），`!` 逐条核对（字号、色值白名单、占位文案、表图比例）。
+8. 写入 artifacts/，由用户在预览面板发布。
 
 ## 图表规范
 - viewBox 恒 1200 宽、高 150—720；外边距 30—80；5 卡栅格 x=35/265/495/725/955、w210、间距 20；小节点 rx6 高 32—66，组容器 rx8—10 高 96。
@@ -79,6 +81,7 @@ sidebar 固定左侧、宽 252、面板底、右 1px --line、padding 28 18，�
 - 规划虚线 + --muted + 旁标，新增橙，两侧图例一致；每图 1200 宽、role/title/desc、底图 rect；字号只用五档。
 - 主题：组件无字面颜色；深色只覆盖变量；重映射覆盖底图/卡片/文字/橙/marker/虚线；head 预置在 CSS 前；开关带 aria 与键盘可达、写 localStorage、未手选跟随系统；深色与重映射在 @media screen 内，打印浅色。
 - 无外链；打印与 ≤900px 生效；表图约 2:1。
+- `node scripts/check-doc.mjs <文档.html>` 无 `✗`。
 
 ## 禁止项
 不加渐变、玻璃拟态、堆叠阴影（唯一阴影是图表卡，深色用暗阴影）。不用 emoji 代状态。橙色只出现在章号、marker、左边框、标签、核心层、新增块；正文与表体不染色。全篇图 6—13 张，宁可减节点也不降到 9 号以下。禁：深色做简单反色、深色里留纯白卡片或纯黑字、为深色复制第二套组件样式、把深色规则写进 @media print、JS 读取后再切换导致闪白、用 CSS 变量给 SVG 属性上色。
