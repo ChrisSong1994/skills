@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文档标题</title>
+<!-- 首屏预置：必须在 CSS 之前执行，避免先白后黑 -->
+<script>
+(function(){var k='wiz-doc-theme',s=null;
+  try{s=localStorage.getItem(k)}catch(e){}
+  if(s!=='light'&&s!=='dark'){s=(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'}
+  document.documentElement.setAttribute('data-theme',s);
+})();
+</script>
+<!-- 交付时请把 references/tokens.css 的内容整段内联进 <style>，保证单文件离线可用 -->
+<style>/* 整段内联 references/tokens.css */</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">产品名 · 文档类型</div>
+  <div class="btitle">文档主标题</div>
+  <div class="bsub">一句话副标题</div>
+
+  <!-- 主题开关：默认必备，位于 bsub 之后 nav 之前 -->
+  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="切换深浅色">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="tt-label" id="ttLabel">浅色</span>
+    <span class="tt-key" aria-hidden="true">THEME</span>
+  </button>
+
+  <nav>
+    <a href="#ch1" data-nav="ch1"><span>01</span>产品定位</a>
+    <a href="#ch2" data-nav="ch2"><span>02</span>整体架构</a>
+    <a href="#ch3" data-nav="ch3"><span>03</span>当前能力</a>
+    <a href="#ch4" data-nav="ch4"><span>04</span>未来规划</a>
+    <a href="#ch5" data-nav="ch5"><span>05</span>治理与安全</a>
+    <a href="#ch6" data-nav="ch6"><span>06</span>目标用户场景</a>
+  </nav>
+  <div class="legend">
+    <div><i class="lg-a"></i>当前能力（实线）</div>
+    <div><i class="lg-b"></i>未来规划（虚线）</div>
+    <div><i class="lg-c"></i>本次补充（主题色高亮）</div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="hero">
+    <div class="eyebrow">Product Design Proposal</div>
+    <h1>文档主标题 v1</h1>
+    <p class="lede">一段 2—3 句的导语：产品是什么、主线是什么、这份文档讲什么。关键术语用 <strong>加粗</strong>。</p>
+    <div class="tags"><span>私有化部署</span><span>范围一</span><span>范围二</span></div>
+  </header>
+
+  <blockquote>
+    <strong>状态</strong>：设计提案 v1 · <strong>日期</strong>：2026-01-01　<strong>阅读对象</strong>：产品、销售、实施、客户 IT。<br>
+    <strong>约定</strong>：只讲当前能力与未来规划，不回顾历史；图中<strong>实线 = 当前能力，虚线 = 未来规划</strong>。全篇支持浅色／深色主题切换。
+  </blockquote>
+
+  <h2 id="ch1"><span class="secno">01</span>产品定位</h2>
+  <h3>1.1 一句话定位</h3>
+  <blockquote><strong>一句话口号</strong>：把这段话换成产品最核心的一句定位，后面跟两句解释。</blockquote>
+
+  <h3>1.2 三条产品原则</h3>
+  <ol>
+    <li><strong>原则一</strong>：解释一句，说明它约束了什么。</li>
+    <li><strong>原则二</strong>：解释一句。</li>
+    <li><strong>原则三</strong>：解释一句。</li>
+  </ol>
+
+  <h2 id="ch2"><span class="secno">02</span>整体架构</h2>
+  <h3>2.1 总体架构图</h3>
+  <figure class="chart"><div class="chart-inner">
+    <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig1-title fig1-desc">
+      <title id="fig1-title">流程示意</title>
+      <desc id="fig1-desc">两个环节的当前/规划状态，实线箭头表示主流程。</desc>
+      <defs>
+        <marker id="ar-m" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f5d75"/></marker>
+        <marker id="ar-f" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#7a8399"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <!-- 当前能力节点（实线白底） -->
+      <rect x="35" y="45" width="210" height="66" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="0.8"/>
+      <text x="140" y="73" fill="#2d3142" font-size="12" font-weight="600" text-anchor="middle" font-family="'Geist','PingFang SC','Microsoft YaHei',system-ui,sans-serif">环节一</text>
+      <text x="140" y="88" fill="#7a8399" font-size="9.5" text-anchor="middle" font-family="'Geist','PingFang SC','Microsoft YaHei',system-ui,sans-serif">一句话解释</text>
+      <!-- 规划能力节点（虚线浅底） -->
+      <rect x="265" y="45" width="210" height="66" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.25)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="370" y="73" fill="#4f5d75" font-size="12" font-weight="500" text-anchor="middle" font-family="'Geist','PingFang SC','Microsoft YaHei',system-ui,sans-serif">环节二</text>
+      <text x="370" y="88" fill="#7a8399" font-size="9.5" text-anchor="middle" font-family="'Geist','PingFang SC','Microsoft YaHei',system-ui,sans-serif">规划 · 未实现</text>
+      <line x1="245" y1="78" x2="265" y2="78" stroke="#4f5d75" stroke-width="1" marker-end="url(#ar-m)"/>
+      <!-- 底部图例（用了状态色就要有） -->
+      <text x="35" y="176" fill="#7a8399" font-size="8" letter-spacing="1.2" font-family="'Geist Mono',monospace">LEGEND</text>
+      <rect x="110" y="166" width="24" height="12" fill="#ffffff" stroke="#2d3142" stroke-width="0.8"/>
+      <text x="142" y="176" fill="#4f5d75" font-size="11" font-family="'Geist','PingFang SC','Microsoft YaHei',system-ui,sans-serif">当前能力</text>
+      <rect x="230" y="166" width="24" height="12" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.25)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="262" y="176" fill="#4f5d75" font-size="11" font-family="'Geist','PingFang SC','Microsoft YaHei',system-ui,sans-serif">规划 / 未实现</text>
+    </svg>
+  </div></figure>
+
+  <h3>2.2 各层的含义</h3>
+  <div class="tw"><table>
+    <thead><tr><th>层</th><th>解决的用户问题</th><th>当前交付</th><th>规划交付</th></tr></thead>
+    <tbody>
+      <tr><td>接入层</td><td>「我在哪里做事」</td><td>Web 工作台</td><td><span class="hl">桌面客户端</span></td></tr>
+      <tr><td>能力层</td><td>「它能做什么」</td><td>技能与工具</td><td>知识检索</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="ch3"><span class="secno">03</span>当前能力</h2>
+  <h3>3.1 能力清单</h3>
+  <blockquote><strong>结论</strong>：一句话概括当前已交付的能力边界。</blockquote>
+  <div class="tw"><table>
+    <thead><tr><th>能力</th><th>定义</th><th>明确不负责</th></tr></thead>
+    <tbody>
+      <tr><td>能力一</td><td>一句话定义</td><td>边界说明</td></tr>
+      <tr><td>能力二</td><td>一句话定义</td><td>边界说明</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="ch4"><span class="secno">04</span>未来规划</h2>
+  <h3>4.1 规划项</h3>
+  <p class="new-block"><span class="new-tag">新增</span><strong>本段为本次补充内容</strong>：用橙底块标出增量，正文仍需给结论。</p>
+  <div class="tw new-block"><table>
+    <thead><tr><th>维度</th><th>定义</th></tr></thead>
+    <tbody><tr><td>是什么</td><td>一句话定义</td></tr></tbody>
+  </table></div>
+
+  <h2 id="ch5"><span class="secno">05</span>治理与安全</h2>
+  <h3>5.1 边界与责任</h3>
+  <blockquote><strong>结论</strong>：一句话说明权限、数据与责任边界。</blockquote>
+  <div class="tw"><table>
+    <thead><tr><th>维度</th><th>约束</th><th>用户价值</th></tr></thead>
+    <tbody><tr><td>权限</td><td>一句话约束</td><td>一句话价值</td></tr></tbody>
+  </table></div>
+
+  <h2 id="ch6"><span class="secno">06</span>目标用户场景</h2>
+  <h3>6.1 典型场景</h3>
+  <blockquote><strong>结论</strong>：一句话说明最典型的用户场景。</blockquote>
+  <ul>
+    <li><strong>场景一</strong>：一句话描述。</li>
+    <li><strong>场景二</strong>：一句话描述。</li>
+  </ul>
+
+  <div class="foot">DOC · 文档主标题 · v1 · 2026-01-01 · 支持浅色／深色切换</div>
+</main>
+
+<script>
+/* 章节滚动高亮 + 左右方向键翻章 */
+const links=[...document.querySelectorAll('[data-nav]')];
+const heads=[...document.querySelectorAll('h2[id]')];
+const ids=heads.map(h=>h.id);
+let cur=0;
+const obs=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){cur=ids.indexOf(x.target.id);links.forEach(a=>a.classList.toggle('active',a.dataset.nav===x.target.id))}})},{rootMargin:'-15% 0px -75% 0px'});
+heads.forEach(h=>obs.observe(h));
+function go(n){cur=Math.max(0,Math.min(ids.length-1,n));document.getElementById(ids[cur]).scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+
+/* 主题切换：data-theme 为唯一真源，选择写入 localStorage；未手选时跟随系统 */
+(function(){
+  var root=document.documentElement, KEY='wiz-doc-theme';
+  var btn=document.getElementById('themeToggle'), lab=document.getElementById('ttLabel');
+  if(!btn||!lab) return;
+  function sync(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    lab.textContent=dark?'深色':'浅色';
+    btn.setAttribute('aria-pressed',dark?'true':'false');
+    btn.setAttribute('aria-label','切换深浅色，当前'+(dark?'深色':'浅色'));
+  }
+  btn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem(KEY,next)}catch(e){}
+    sync();
+  });
+  sync();
+  var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme:dark)'):null;
+  if(mq){
+    var onSys=function(){
+      var saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
+      if(saved==='light'||saved==='dark') return;
+      root.setAttribute('data-theme',mq.matches?'dark':'light'); sync();
+    };
+    mq.addEventListener?mq.addEventListener('change',onSys):mq.addListener(onSys);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "@fett/skills",
+  "version": "1.0.0",
+  "description": "Topia 内部 skill 仓库：编写、校验、打包与维护通用 Skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pack": "node scripts/pack-skills.mjs",
+    "validate": "for d in skills/*/; do python3 skills/how-write-skill/scripts/validate_skill.py \"$d\" || exit 1; done"
+  },
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "claude-code"
+  ],
+  "license": "MIT",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.5.1",
+      "onFail": "download"
+    }
+  }
+}
